@@ -11,9 +11,10 @@ import SelectField from '../ui/SelectField';
 import NumberField from '../ui/NumberField';
 import { Shell, Head, Rows, Note, EtapeSuivante } from '../calc/kit';
 import { REPLI, Chevron } from '../calc/MiniSim';
-import { resume, lignes, juger, prix, fourchette, ensemble, datePublication, plusBas, horsTaille, ACTES, PAYS, TAILLES, type ActeId, type Pays, type TypeId, type Espece } from '../../lib/engine/prix';
+import { resume, lignes, juger, prix, fourchette, ensemble, datePublication, plusBas, horsTaille, aPartirDe, prixMin, ACTES, PAYS, TAILLES, type ActeId, type Pays, type TypeId, type Espece } from '../../lib/engine/prix';
 import { P } from '../../lib/engine/params';
 import { readParams, updateURL } from '../../lib/url-state';
+import type { Ton } from '../../lib/mini-types';
 
 interface Props { lang: 'en'; id: string; actes?: string[]; pays?: string; types?: string[]; espece?: string; taille?: string; methodHref?: string }
 const A = P.actes as Record<string, { label: string; court: string; espece: string | null; poids: boolean }>;
@@ -92,6 +93,8 @@ export default function VetTool({ id, actes: actesPage, pays: paysPage = 'US', t
   // With by-weight lists, the size's typical rests on one-price clinics and reads low: show the size's full range instead.
   // Low end from the size's own prices (a by-weight list's lowest price is for the smallest dogs: tour 11).
   const plage = r && hp.length ? [ls.length ? Math.min(...ls.map((l) => l.min)) : Math.min(...hp.map((l) => l.min)), Math.max(...ls.map((l) => l.max), hpMax)] as const : null;
+  // The size's lowest price can be a « from » price (« bitch spay (from) »): said « from » (tour 12).
+  const plageTexte = plage ? `${ls.length && aPartirDe(ls[0]) && ls[0].min === plage[0] ? 'from ' : ''}${fourchette(plage[0], plage[1], pays)}` : '';
   const v0 = r && devis > 0 ? juger(devis, r) : null;
   const v = v0 === 'audela' && devis <= hpMax ? 'haut' : v0;
   // Clinics charging less than the quote: size-matched prices, plus by-weight lists even at their largest-dog price.
@@ -117,7 +120,7 @@ export default function VetTool({ id, actes: actesPage, pays: paysPage = 'US', t
     // The intro says the same price as the checker: with a kind of clinic or a size chosen, it follows them.
     un.dataset.base ??= un.textContent ?? '';
     const choix = (type !== (typesPage?.length === 1 ? typesPage[0] : 'all') && T[type] ? [T[type].court] : []).concat(poids && taille !== 'all' ? [TAILLES.find((x) => x.id === taille)!.label.split(',')[0].toLowerCase() + ' dog'] : []);
-    un.textContent = liste.length === 1 && choix.length && r ? `${plage ? fourchette(plage[0], plage[1], pays) : fourchette(r.typBas, r.typHaut, pays)} in ${P.pays[pays].dans} (${choix.join(', ')})` : un.dataset.base;
+    un.textContent = liste.length === 1 && choix.length && r ? `${plage ? plageTexte : fourchette(r.typBas, r.typHaut, pays)} in ${P.pays[pays].dans} (${choix.join(', ')}${plage ? ', lowest to highest' : ''})` : un.dataset.base;
   }, [pays, type, taille, acte, r?.typBas, r?.typHaut, plage?.[0], plage?.[1]]);
 
   const exemple = r ? Math.max(10, Math.round((r.typBas + r.typHaut) / 2 / 10) * 10) : 0;
@@ -138,18 +141,24 @@ export default function VetTool({ id, actes: actesPage, pays: paysPage = 'US', t
     </>
   );
 
-  const etiquette = `${plage ? `Price range for a ${tailleMot} dog` : r && r.n < 3 ? `Published price${r.n > 1 ? 's' : ''}` : 'Typical price'} · ${A[acte].court}${type !== 'all' && T[type] ? ` · ${T[type].court}` : ''} · ${P.pays[pays].nom}`;
+  // The label says what the range covers: size and kind of clinic (tour 12: read against the all-sizes tables).
+  const taillePortee = poids ? (taille === 'all' ? 'any size' : `${tailleMot} dog`) : '';
+  const cliniquePortee = type !== 'all' && T[type] ? T[type].court : typesPage?.length ? typesPage.map((t) => T[t].court).join(' or ') : acte.startsWith('cremation') ? 'any provider' : 'any clinic';
+  const etiquette = `${plage ? 'Price range' : r && r.n < 3 ? `Published price${r.n > 1 ? 's' : ''}` : 'Typical price'} · ${A[acte].court} · ${[taillePortee, cliniquePortee].filter(Boolean).join(', ')} · ${P.pays[pays].nom}`;
   // The verdict on a typed quote: the answer in big, the range as its secondary line, one next step per verdict.
   const parPoidsHaut = v0 === 'audela' && v === 'haut';
   const vPrive = vp && vp !== v ? vp : null;
   const vu = vPrive ?? v;
   const prives = ls.filter((l) => l.type === 'private');
-  const autre = prives[0] ?? r?.moinsCher;
-  const lienAutre = autre ? [`${nom(autre.fournisseur)} (${fourchette(autre.min, autre.max, pays)})`, S[autre.src].url] as [string, string] : undefined;
+  // A « from » price is not a list to compare with (tour 12, York £296): a real price first, then a by-weight list.
+  const autre = prives.find((l) => !aPartirDe(l)) ?? hp.find((l) => l.type === 'private' && !aPartirDe(l)) ?? prives[0] ?? r?.moinsCher;
+  const lienAutre = autre ? [`${nom(autre.fournisseur)} (${aPartirDe(autre) ? 'from ' : ''}${fourchette(autre.min, autre.max, pays)}${hp.includes(autre) ? ', by weight' : ''})`, S[autre.src].url] as [string, string] : undefined;
   const reponse = !v ? undefined : parPoidsHaut ? `${dessous / (ls.length + hp.length) >= 0.75 ? 'High' : 'On the high side'} for a ${tailleMot} dog` : vPrive ? `${prix(devis, pays)} is ${MOT[vPrive]} for a private vet` : `${prix(devis, pays)} ${VERDICT[v].t}`;
+  // Tone only on the verdict (a judgement): normal = fine; low or high = check; above everything published = no.
+  const ton: Ton | undefined = !v ? undefined : parPoidsHaut ? 'attention' : ({ typique: 'favorable', bas: 'attention', haut: 'attention', audela: 'defavorable' } as const)[vu!];
   const subVerdict = !v ? '' : (parPoidsHaut
     ? `${prix(devis, pays)} is more than ${dessous} of the ${ls.length + hp.length} clinics we found charge: ${ls.length} with a price for a ${tailleMot} dog, ${hp.length} that price by weight, taken at their price for the largest dogs (up to ${prix(hpMax, pays)}).`
-    : vPrive ? `Private vets usually charge ${fourchette(prive!.typBas, prive!.typHaut, pays)}${(parType.find(([t]) => t === 'charity')?.[1]?.typHaut ?? Infinity) < prive!.typBas ? '; charity and low-cost clinics charge less' : ''}.`
+    : vPrive ? `Private vets usually charge ${fourchette(prive!.typBas, prive!.typHaut, pays)}${poids && taille !== 'all' ? ` for a ${tailleMot} dog` : ''} (${prive!.n} price${prive!.n > 1 ? 's' : ''})${(parType.find(([t]) => t === 'charity')?.[1]?.typHaut ?? Infinity) < prive!.typBas ? '; charity and low-cost clinics charge less' : ''}.`
     : `${plusBas(devis, ls)} of the ${ls.length} published price${ls.length > 1 ? 's are' : ' is'} lower than your quote.`) + (poids && taille === 'all' ? ' Pick your dog’s weight for a fairer comparison.' : '');
   const ensuite = !vu ? { texte: 'Ask your vet for a written estimate, then check it in “Got a quote?”.' }
     : parPoidsHaut ? { texte: 'Ask which weight band your quote uses and what it includes, then compare with another clinic’s list:', lien: lienAutre }
@@ -157,21 +166,21 @@ export default function VetTool({ id, actes: actesPage, pays: paysPage = 'US', t
   const details: Array<[string, string]> = r ? [
     ...(chezVous ? [['If the vet comes to your home', `usually ${fourchette(chezVous.typBas, chezVous.typHaut, pays)}: pick “The vet comes to your home”`] as [string, string]] : []),
     // Not with a size: by-kind ranges then rest on « from » prices and read lower than all sizes (tour 11).
-    ...(parType.length > 1 && !(poids && taille !== 'all') ? [['By kind of clinic', parType.map(([t, x]) => `${T[t].label}: usually ${fourchette(x!.typBas, x!.typHaut, pays)}`).join(' · ') + (parType[1][1]!.typBas >= parType[0][1]!.typBas ? '. Here charity prices are not lower: compare what each includes.' : '')] as [string, string]] : []),
-    ...(r.n >= 3 && !plage ? [['Lowest to highest price we found', fourchette(r.bas, r.haut, pays)] as [string, string]] : []),
+    ...(parType.length > 1 && !(poids && taille !== 'all') ? [['By kind of clinic', parType.map(([t, x]) => `${T[t].label}: usually ${fourchette(x!.typBas, x!.typHaut, pays)} (${x!.n} price${x!.n > 1 ? 's' : ''})`).join(' · ') + (parType[1][1]!.typBas >= parType[0][1]!.typBas ? '. Here charity prices are not lower: compare what each includes.' : '')] as [string, string]] : []),
+    ...(r.n >= 3 && !plage ? [['Lowest to highest price we found', `${aPartirDe(r.moinsCher) ? 'from ' : ''}${fourchette(r.bas, r.haut, pays)}`] as [string, string]] : []),
     ['Based on', plage ? `${ls.length + hp.length} published prices: ${ls.length} for a ${tailleMot} dog, ${hp.length} by weight` : `${r.n} price${r.n > 1 ? 's' : ''} from ${r.fournisseurs} provider${r.fournisseurs > 1 ? 's' : ''}${lieux}`],
   ] : [];
 
   const result = r ? (
     <>
       <div data-verdict={v ?? undefined}>
-        <Head label={etiquette} reponse={reponse} value={plage ? fourchette(plage[0], plage[1], pays) : fourchette(r.typBas, r.typHaut, pays)} sub={v ? subVerdict : plage ? `From the cheapest of the ${ls.length} prices for a ${tailleMot} dog to the most asked for the largest dogs by the ${hp.length} clinics that price by weight.` : r.n < 3 ? `${ensemble(r)}: the only one${r.n > 1 ? 's' : ''} we found. Ask your local vet for theirs.` : `${r.typBas === r.typHaut ? 'Half are lower, half higher, among' : 'Most of'} ${ensemble(r)}${r.n >= 3 && r.typBas !== r.typHaut ? ' fall in this range' : ''}${poids && taille !== 'all' ? ` (size: ${TAILLES.find((x) => x.id === taille)?.label})` : poids ? ', all sizes' : ''}${parType.length > 1 ? ', private vets and charities mixed' : ''}.${parType.length === 1 && parType[0][0] === 'charity' ? ' All are charity or city clinics: private vets usually charge more.' : ''}`} />
+        <Head label={etiquette} reponse={reponse} ton={ton} value={plage ? plageTexte : fourchette(r.typBas, r.typHaut, pays)} sub={v ? subVerdict : plage ? `From the cheapest of the ${ls.length} prices for a ${tailleMot} dog to the most asked for the largest dogs by the ${hp.length} clinics that price by weight.` : r.n < 3 ? `${ensemble(r)}: the only one${r.n > 1 ? 's' : ''} we found. Ask your local vet for theirs.` : `${r.typBas === r.typHaut ? 'Half are lower, half higher, among' : 'Most of'} ${ensemble(r)}${r.n >= 3 && r.typBas !== r.typHaut ? ' fall in this range' : ''}${poids && taille !== 'all' ? ` (size: ${TAILLES.find((x) => x.id === taille)?.label})` : poids ? ', all sizes' : ''}${parType.length > 1 ? ', private vets and charities mixed' : ''}.${parType.length === 1 && parType[0][0] === 'charity' ? ' All are charity or city clinics: private vets usually charge more.' : ''}`} />
       </div>
       {/* Money first (factory 2026-11-27): what the reader pays, 3 rows at most; how the range is built goes in Details. */}
       <Rows rows={[
-        ...(adieu ? [[`Total with an individual cremation, ashes back`, fourchette(r.typBas + adieu.typBas, r.typHaut + adieu.typHaut, pays), true] as [string, string, boolean]] : []),
-        ...(commune ? [[`Total with a shared (communal) cremation, no ashes back`, fourchette(r.typBas + commune.typBas, r.typHaut + commune.typHaut, pays)] as [string, string]] : []),
-        ['Cheapest provider', `${r.moinsCher.min < r.moinsCher.max ? 'from ' : ''}${prix(r.moinsCher.min, pays)}, ${nom(r.moinsCher.fournisseur)}${r.moinsCher.lieu ? ` (${r.moinsCher.lieu})` : ''} · ${T[r.moinsCher.type].court}${r.moinsCher.type === 'charity' ? ' (conditions often apply: income, area)' : ''}`],
+        ...(adieu ? [[`Total with an individual cremation, ashes back${poids && taille === 'all' ? ', any size' : ''}`, fourchette(r.typBas + adieu.typBas, r.typHaut + adieu.typHaut, pays), true] as [string, string, boolean]] : []),
+        ...(commune ? [[`Total with a shared (communal) cremation, no ashes back${poids && taille === 'all' ? ', any size' : ''}`, fourchette(r.typBas + commune.typBas, r.typHaut + commune.typHaut, pays)] as [string, string]] : []),
+        [`Lowest price we found${poids && taille !== 'all' ? ` for a ${tailleMot} dog` : ''}`, `${prixMin(r.moinsCher, pays)}, ${nom(r.moinsCher.fournisseur)}${r.moinsCher.lieu ? ` (${r.moinsCher.lieu})` : ''} · ${T[r.moinsCher.type].court}${r.moinsCher.type === 'charity' ? ' (conditions often apply: income, area)' : ''}`],
       ]} />
       <EtapeSuivante {...ensuite} />
       <details data-details className="group mt-3 border-t border-navy-200 pt-3 text-sm">
@@ -203,5 +212,5 @@ export default function VetTool({ id, actes: actesPage, pays: paysPage = 'US', t
   // Example until the reader picks something: the shown country is the default (or the remembered / browser one).
   const suppose = `Example: ${P.pays[pays].nom}${type === 'all' ? ', any type of clinic' : ''}${poids && taille === 'all' ? ', any size' : ''}`;
   const champs = [{ options: PAYS }, ...(liste.length > 1 ? [{ options: liste }] : []), ...(poids ? [{ options: taillesOpt }] : []), { options: typesDispo }];
-  return <Shell id={id} lang="en" form={form} result={result} after={after} exemple={{ touched, suppose, champs }} />;
+  return <Shell id={id} lang="en" enDirect={false} form={form} result={result} after={after} exemple={{ touched, suppose, champs }} />;
 }

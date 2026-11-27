@@ -24,11 +24,13 @@
  *  - `<Head reponse>` : la réponse (oui / non, éligible) en gros, `label : value` (le seuil) en ligne secondaire ;
  *  - `<EtapeSuivante>` : la ligne « Étape suivante » sous le résultat (texte + lien facultatif) ;
  *  - gros chiffre sans mot coupé : taille choisie selon le mot le plus long (`tailleTitre`), césure propre.
+ *
+ * 2026-11-27 (AVANT-APRES-3 §2) : `<Head reponse ton>` : pastille et couleur du ton, comme MiniSim ; sans ton, neutre.
  */
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { valeurEnMots } from './MiniSim';
-import { tailleTitre } from '../../lib/mini-etat';
-import type { Ensuite } from '../../lib/mini-types';
+import { Pastille, valeurEnMots } from './MiniSim';
+import { tailleTitre, TONS } from '../../lib/mini-etat';
+import type { Ensuite, Ton } from '../../lib/mini-types';
 import MentionExemple from './MentionExemple';
 import { champsExemple, libelleDp, libellesTrame, resultatExemple } from '../../lib/libelles-trame';
 
@@ -45,7 +47,8 @@ export interface ExempleShell { touched: Record<string, boolean>; suppose?: stri
 export const montrerRappel = (dessous: boolean, cle: Cle | null, enExemple: boolean) => dessous && !!cle && !enExemple;
 
 /** `rappel={false}` : pas de ligne de rappel quand le chiffre clé est déjà en tête de l'outil (le prix apparaissait deux fois). */
-export function Shell({ form, result, id, after, lang = 'en', exemple, rappel = true }: { form: ReactNode; result: ReactNode; id: string; after?: ReactNode; lang?: string; exemple?: ExempleShell; rappel?: boolean }) {
+/** `enDirect={false}` (site, défaut de trame) : outil à bouton (« Check my quote ») : la ligne « le résultat suit la frappe » y serait fausse. */
+export function Shell({ form, result, id, after, lang = 'en', exemple, rappel = true, enDirect = true }: { form: ReactNode; result: ReactNode; id: string; after?: ReactNode; lang?: string; exemple?: ExempleShell; rappel?: boolean; enDirect?: boolean }) {
   const card = useRef<HTMLDivElement>(null);
   const [dessous, setDessous] = useState(false);
   const [cle, setCle] = useState<Cle | null>(null);
@@ -64,7 +67,7 @@ export function Shell({ form, result, id, after, lang = 'en', exemple, rappel = 
         </button>
       )}
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-6">
-        <form onSubmit={(e) => e.preventDefault()} className="space-y-5"><p data-en-direct className="text-xs text-navy-600">{libellesTrame(lang).enDirect}</p>{form}</form>
+        <form onSubmit={(e) => e.preventDefault()} className="space-y-5">{enDirect && <p data-en-direct className="text-xs text-navy-600">{libellesTrame(lang).enDirect}</p>}{form}</form>
         {/* lg:sticky en HAUT de la colonne de droite (ordinateur) : admis, il ne recouvre rien. */}
         {/* Pas encore de résultat (outil qui attend un premier choix) : bloc présent mais sans carte vide. */}
         <div ref={card} aria-live="polite" data-resultat className={result == null ? '' : 'mt-6 rounded-xl border border-accent-200 bg-accent-50/60 p-4 sm:p-5 lg:sticky lg:top-20 lg:mt-0'}>
@@ -79,16 +82,19 @@ export function Shell({ form, result, id, after, lang = 'en', exemple, rappel = 
 
 /** Chiffre principal de la carte. `rappel` : texte court de la ligne de rappel quand `value` est une phrase.
  *  `verdict` : la valeur est un verdict (oui/non, éligible, la procédure) : tue tant que la carte montre l'exemple. */
-export function Head({ label, value, sub, rappel, verdict = false, reponse }: { label: string; value: string; sub?: string; rappel?: string; verdict?: boolean;
+export function Head({ label, value, sub, rappel, verdict = false, reponse, ton }: { label: string; value: string; sub?: string; rappel?: string; verdict?: boolean;
   /** La réponse (« Non : il manque 163 € ») : en gros ; `label : value` (le seuil) passe dessous, en ligne secondaire. */
-  reponse?: string }) {
+  reponse?: string;
+  /** Ton de la réponse (favorable, attention, defavorable) ; absent : neutre. */
+  ton?: Ton }) {
   const report = useContext(ChiffreCle);
   const { enExemple, lang } = useContext(EnExemple);
   useEffect(() => { report?.({ label, value: rappel ?? reponse ?? value }); }, [report, label, value, rappel, reponse]);
   const masque = verdict && enExemple;
   if (reponse && !masque) return (
     <>
-      <p data-reponse className={`mt-1 font-bold leading-tight text-navy-900 [overflow-wrap:break-word] ${tailleTitre(reponse, 'text-4xl')}`}>{reponse}</p>
+      {ton && <Pastille ton={ton} lang={lang} />}
+      <p data-reponse data-ton={ton} style={ton ? { color: TONS[ton].texte } : undefined} className={`mt-1 font-bold leading-tight text-navy-900 [overflow-wrap:break-word] ${tailleTitre(reponse, 'text-4xl')}`}>{reponse}</p>
       <p data-seuil className="mt-1 text-sm text-navy-700">{libelleDp(label, lang)} <span className="tabular-nums font-semibold text-navy-900">{value}</span></p>
       {sub && <p className="mt-1 text-sm text-navy-700">{sub}</p>}
     </>

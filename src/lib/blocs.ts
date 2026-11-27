@@ -2,17 +2,26 @@
 import type { Helpers } from './guide-types';
 import type { ActeId, Filtre, Ligne, Pays, TypeId } from './engine/prix';
 
+/** What a table covers, in words (tour 12: « $359 typical » read against a large-dog verdict): sizes, then kinds of clinic. */
+export function portee(h: Helpers, actes: ActeId[], f: Filtre = {}): string {
+  const A = h.P.actes as Record<string, { poids: boolean }>, T = h.P.types as Record<string, { court: string }>;
+  const tailles = f.kg == null && f.espece !== 'cat' && actes.some((a) => A[a].poids) ? 'all sizes' : '';
+  const qui = f.types?.length ? f.types.map((t) => T[t].court).join(' and ') : actes.some((a) => a.startsWith('cremation')) ? 'all providers' : 'all clinics';
+  return [tailles, qui].filter(Boolean).join(', ');
+}
+
 /** One row per country: usual range, full spread, cheapest provider, number of lines. */
 export function tablePays(h: Helpers, actes: ActeId[], f: Filtre = {}, caption?: string): string {
   const { M, P } = h;
   const T = P.types as Record<string, { court: string }>;
   const rows = M.PAYS.map((p: Pays) => {
     const r = M.resume(actes, p, f);
+    // A « from » price is said « from », never shown bare as the lowest (tour 12).
     return r
-      ? [P.pays[p].nom, M.fourchette(r.typBas, r.typHaut, p), M.fourchette(r.bas, r.haut, p), `${M.prix(r.moinsCher.min, p)}, ${r.moinsCher.fournisseur} · ${T[r.moinsCher.type].court}`, `${r.n} price${r.n > 1 ? 's' : ''}, ${r.fournisseurs} provider${r.fournisseurs > 1 ? 's' : ''}`]
+      ? [P.pays[p].nom, M.fourchette(r.typBas, r.typHaut, p), `${M.aPartirDe(r.moinsCher) ? 'from ' : ''}${M.fourchette(r.bas, r.haut, p)}`, `${M.prixMin(r.moinsCher, p)}, ${r.moinsCher.fournisseur} · ${T[r.moinsCher.type].court}`, `${r.n} price${r.n > 1 ? 's' : ''}, ${r.fournisseurs} provider${r.fournisseurs > 1 ? 's' : ''}`]
       : [P.pays[p].nom, 'none found', '–', '–', 'no price list'];
   });
-  return h.table(['Country', 'Typical price', 'Lowest to highest', 'Cheapest provider', 'Based on'], rows, caption, ['l', 'r', 'r', 'l', 'r']);
+  return h.table(['Country', `Typical price, ${portee(h, actes, f)}`, 'Lowest to highest', 'Lowest price we found', 'Based on'], rows, caption, ['l', 'r', 'r', 'l', 'r']);
 }
 
 /** The usual range for one country, in words, or an honest "none found". */
@@ -43,7 +52,7 @@ export function tableTailles(h: Helpers, acte: ActeId, f: Filtre = {}, caption?:
   const rows = M.PAYS.map((p: Pays) => [p, parListe(p)] as const).filter(([, x]) => x.length >= 2)
     .map(([p, x]) => [P.pays[p].nom, M.prix(med(x.map((y) => y[0])), p), M.prix(med(x.map((y) => y[1])), p), String(x.length)]);
   if (!rows.length) return '';
-  return h.table(['Country', 'Smallest dog', 'Largest dog', 'Price lists by weight'], rows, `${caption ?? ''} Providers that price by weight, mostly private practices: the middle of what each asks for its smallest and for its largest dogs. One-price-for-all clinics are left out, so these figures can sit above the typical price.`.trim(), ['l', 'r', 'r', 'r']);
+  return h.table(['Country', 'Smallest dog (lists by weight only)', 'Largest dog (lists by weight only)', 'Price lists by weight'], rows, `${caption ?? ''} Providers that price by weight, mostly private practices: the middle of what each asks for its smallest and for its largest dogs. One-price-for-all clinics are left out, so these figures can sit above the typical price.`.trim(), ['l', 'r', 'r', 'r']);
 }
 
 /** Usual range per kind of provider in each country (low-cost vs private vs specialist). */
@@ -51,8 +60,11 @@ export function tableTypes(h: Helpers, actes: ActeId[], f: Filtre = {}, caption?
   const { M, P } = h;
   const T = P.types as Record<string, { court: string }>;
   const types = M.TYPES.filter((t) => t !== 'survey' && M.PAYS.some((p: Pays) => M.resume(actes, p, { ...f, types: [t] })));
-  const rows = M.PAYS.map((p: Pays) => [P.pays[p].nom, ...types.map((t) => court(h, actes, p, { ...f, types: [t] }).replace('no published price found', '–'))]);
-  return h.table(['Country', ...types.map((t) => T[t].court[0].toUpperCase() + T[t].court.slice(1))], rows, caption, ['l', ...types.map(() => 'r' as const)]);
+  // Each cell says how many prices it rests on (tour 12: a 2-price cell read against a 25-price result).
+  const cel = (p: Pays, t: TypeId) => { const r = M.resume(actes, p, { ...f, types: [t] }); return r ? `${M.fourchette(r.typBas, r.typHaut, p)} (${r.n} price${r.n > 1 ? 's' : ''})` : '–'; };
+  const rows = M.PAYS.map((p: Pays) => [P.pays[p].nom, ...types.map((t) => cel(p, t))]);
+  const tailles = portee(h, actes, f).startsWith('all sizes') ? ' All sizes.' : '';
+  return h.table(['Country', ...types.map((t) => T[t].court[0].toUpperCase() + T[t].court.slice(1))], rows, caption ? `${caption}${tailles}` : caption, ['l', ...types.map(() => 'r' as const)]);
 }
 
 /** "A in the United States, B in the United Kingdom and C in Canada": only countries with a published price. */

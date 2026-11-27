@@ -30,6 +30,12 @@ export interface Filtre { types?: TypeId[]; kg?: number | null; espece?: Espece 
 /** A range priced "by weight" whose bands we could not read: its low end is a small dog's price, so it is left out once a size is chosen. */
 export const parPoids = (l: Ligne) => l.min < l.max && /weight|kg\b|\blbs?\b|size/i.test(l.quoi);
 
+/** A « from » price (« bitch spay (from) »): the provider's lowest possible price, not what a given pet costs (tour 12).
+ *  « (from a clinical-study consent form) » is a source, not a « from » price. */
+export const aPartirDe = (l: Ligne) => /\(from\)|,\s*from\b|\b(?:est\.|starting) from\b|"from"/i.test(l.quoi);
+/** A line's lowest price, with « from » when it is a starting price or the low end of a range. */
+export const prixMin = (l: Ligne, pays: Pays) => `${aPartirDe(l) || l.min < l.max ? 'from ' : ''}${prix(l.min, pays)}`;
+
 /** Published lines for one or several acts in one country, cheapest first. */
 export function lignes(actes: ActeId[], pays: Pays, f: Filtre = {}): Ligne[] {
   return LIGNES.filter((l) => actes.includes(l.acte) && l.pays === pays

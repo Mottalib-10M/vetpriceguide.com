@@ -118,3 +118,36 @@ describe('size table', () => {
     for (const a of ['spay_dog', 'neuter_dog'] as const) for (const row of JSON.parse(tableTailles(h, a, {}))) expect(n(row[1])).toBeLessThanOrEqual(n(row[2]));
   });
 });
+
+// Tour 13 (tour 12: « £296 bitch spay (from) » shown bare as the cheapest; « $359 typical » read against a large-dog verdict).
+describe('« from » prices and what each table covers', () => {
+  it('a « from » price is recognised, a source wording is not', async () => {
+    const { aPartirDe, prixMin } = await import('./prix');
+    expect(aPartirDe(fake(296, 296, { quoi: 'bitch spay (from)' }))).toBe(true);
+    expect(aPartirDe(fake(315, 315, { quoi: 'dog spay (procedure only fee, from)' }))).toBe(true);
+    expect(aPartirDe(fake(3300, 4200, { quoi: 'TPLO (from a clinical-study consent form)' }))).toBe(false);
+    expect(prixMin(fake(296, 296, { quoi: 'bitch spay (from)' }), 'US')).toBe('from $296');
+    expect(prixMin(fake(296, 296, { quoi: 'bitch spay' }), 'US')).toBe('$296');
+  });
+  it('country tables say sizes, clinics and count; a « from » cheapest is said « from »', async () => {
+    const { tablePays, tableTypes, tableTailles } = await import('../blocs');
+    const M = await import('./index');
+    const vu: { hd: string[]; rows: string[][]; cap?: string }[] = [];
+    const h = { M, P, table: (hd: string[], rows: string[][], cap?: string) => { vu.push({ hd, rows, cap }); return ''; } } as never;
+    tablePays(h, ['spay_dog'], {}); tableTypes(h, ['spay_dog'], {}, 'By kind.'); tableTailles(h, 'spay_dog', {}, '');
+    expect(vu[0].hd[1]).toBe('Typical price, all sizes, all clinics');
+    const uk = vu[0].rows.find((r) => r[0] === P.pays.UK.nom)!;
+    const l0 = lignes(['spay_dog'], 'UK')[0];
+    expect(uk[3].startsWith(M.aPartirDe(l0) || l0.min < l0.max ? 'from ' : '£')).toBe(true);
+    for (const r of vu[1].rows) for (const c of r.slice(1)) expect(c === '–' || /\(\d+ prices?\)$/.test(c)).toBe(true);
+    expect(vu[1].cap).toBe('By kind. All sizes.');
+    expect(vu[2].hd[2]).toContain('lists by weight only');
+  });
+  it('UK large dog: the size’s cheapest is a « from » price (the case of tour 12)', async () => {
+    const { aPartirDe } = await import('./prix');
+    const ls = lignes(['spay_dog'], 'UK', { kg: 33 });
+    expect(aPartirDe(ls[0])).toBe(true);
+    expect(ls.some((l) => l.type === 'private' && !aPartirDe(l))).toBe(false);
+    expect(horsTaille(['spay_dog'], 'UK', { kg: 33 }).some((l) => l.type === 'private' && !aPartirDe(l))).toBe(true);
+  });
+});

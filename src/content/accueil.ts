@@ -11,7 +11,7 @@ type Home = Omit<PageText, 'slug' | 'card' | 'nav'>;
 const matrice = (h: Helpers) => {
   const A = h.P.actes as Record<string, { label: string }>;
   const rows = h.M.ACTES.map((a: ActeId) => [A[a].label, ...h.M.PAYS.map((p: Pays) => court(h, [a], p).replace('no published price found', '–'))]);
-  return h.table(['Act', ...h.M.PAYS.map((p: Pays) => h.P.pays[p].nom)], rows, 'Typical price (middle of the price lists we read), in each country’s own currency. A dash: no price list we could read and date.', ['l', 'r', 'r', 'r', 'r', 'r', 'r']);
+  return h.table(['Act', ...h.M.PAYS.map((p: Pays) => h.P.pays[p].nom)], rows, 'Typical price, all sizes and all kinds of clinic (middle of the price lists we read), in each country’s own currency. A dash: no price list we could read and date.', ['l', 'r', 'r', 'r', 'r', 'r', 'r']);
 };
 const nb = (h: Helpers) => ({ lignes: h.M.LIGNES.length, sources: Object.keys(h.P.sources).length, pays: h.M.PAYS.length });
 
