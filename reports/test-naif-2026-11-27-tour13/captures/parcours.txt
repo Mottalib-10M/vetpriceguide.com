@@ -1,0 +1,20 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /en/cat-dental-cleaning-cost/
+03 même page, replis ouverts (« 03-en-cat-dental-cleaning-cost-replis-… »)
+04 /en/emergency-vet-cost/
+04 même page, replis ouverts (« 04-en-emergency-vet-cost-replis-… »)
+05 /en/vet-check-up-cost/
+05 même page, replis ouverts (« 05-en-vet-check-up-cost-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+06 /en/cost-to-spay-a-dog/ → /en/cost-to-spay-a-dog/?pays=US&taille=large&devis=560 (gestes : choisir=#outil-cost-to-spay-a-dog-taille=large · taper=#outil-cost-to-spay-a-dog-devis=560 · cliquer=[data-calc] button[type=submit])
+06 même page, replis ouverts (« 06-en-cost-to-spay-a-dog-large-560-submit-replis-… »)
+-- téléphone neuf en en-GB : mémoire vide, les gestes qui suivent sont tapés de zéro
+07 /en/cost-to-spay-a-dog/ → /en/cost-to-spay-a-dog/?pays=UK&taille=large&devis=650 (gestes : choisir=#outil-cost-to-spay-a-dog-pays=UK · choisir=#outil-cost-to-spay-a-dog-taille=large · taper=#outil-cost-to-spay-a-dog-devis=650 · cliquer=[data-calc] button[type=submit])
+08 menu ☰ ouvert (rubriques dépliées)
+07 même page, replis ouverts (« 07-en-cost-to-spay-a-dog-UK-large-650-submi-replis-… »)
+-- téléphone neuf en en-AU : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /en/dog-euthanasia-cost/ → /en/dog-euthanasia-cost/?pays=AU&type=home&taille=all (gestes : choisir=#outil-dog-euthanasia-cost-pays=AU · choisir=#outil-dog-euthanasia-cost-type=home)
+10 menu ☰ ouvert (rubriques dépliées)
+09 même page, replis ouverts (« 09-en-dog-euthanasia-cost-AU-home-replis-… »)
