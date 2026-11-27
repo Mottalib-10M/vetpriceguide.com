@@ -1,2 +1,0 @@
-1/3 check:statique : déjà vert sur ce code (cba7adc), sauté (--sans-statique)
-verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule

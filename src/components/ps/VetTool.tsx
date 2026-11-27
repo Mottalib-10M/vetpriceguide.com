@@ -102,7 +102,7 @@ export default function VetTool({ id, actes: actesPage, pays: paysPage = 'US', t
   const chezVous = domicile && type !== 'home' ? resume([acte], pays, { ...f, types: ['home'] }) : null;
   const commune = acte.startsWith('euthanasia_') ? resume(['cremation_communal'], pays, { espece: esp, kg: esp === 'cat' ? 4 : kg }) : null;
   // With every kind of clinic mixed, say what each kind usually charges: a private-vet quote reads differently.
-  const parType = type === 'all' && !typesPage?.length && !(poids && taille !== 'all') ? (['private', 'charity'] as TypeId[]).map((t) => [t, resume([acte], pays, { ...f, types: [t] })] as const).filter(([, x]) => x) : [];
+  const parType = type === 'all' && !typesPage?.length ? (['private', 'charity'] as TypeId[]).map((t) => [t, resume([acte], pays, { ...f, types: [t] })] as const).filter(([, x]) => x) : [];
   const devise = P.pays[pays].devise;
   // A private-vet quote read against private vets alone: the all-clinics middle mixes in low-cost clinics.
   const lieuxL = [...new Set(ls.map((l) => `${l.fournisseur} (${l.lieu})`))];
@@ -156,7 +156,8 @@ export default function VetTool({ id, actes: actesPage, pays: paysPage = 'US', t
     : vu === 'haut' || vu === 'audela' ? { texte: VERDICT[vu].c, lien: lienAutre } : { texte: VERDICT[vu].c };
   const details: Array<[string, string]> = r ? [
     ...(chezVous ? [['If the vet comes to your home', `usually ${fourchette(chezVous.typBas, chezVous.typHaut, pays)}: pick “The vet comes to your home”`] as [string, string]] : []),
-    ...(parType.length > 1 ? [['By kind of clinic', parType.map(([t, x]) => `${T[t].label}: usually ${fourchette(x!.typBas, x!.typHaut, pays)}`).join(' · ') + (parType[1][1]!.typBas >= parType[0][1]!.typBas ? '. Here charity prices are not lower: compare what each includes.' : '')] as [string, string]] : []),
+    // Not with a size: by-kind ranges then rest on « from » prices and read lower than all sizes (tour 11).
+    ...(parType.length > 1 && !(poids && taille !== 'all') ? [['By kind of clinic', parType.map(([t, x]) => `${T[t].label}: usually ${fourchette(x!.typBas, x!.typHaut, pays)}`).join(' · ') + (parType[1][1]!.typBas >= parType[0][1]!.typBas ? '. Here charity prices are not lower: compare what each includes.' : '')] as [string, string]] : []),
     ...(r.n >= 3 && !plage ? [['Lowest to highest price we found', fourchette(r.bas, r.haut, pays)] as [string, string]] : []),
     ['Based on', plage ? `${ls.length + hp.length} published prices: ${ls.length} for a ${tailleMot} dog, ${hp.length} by weight` : `${r.n} price${r.n > 1 ? 's' : ''} from ${r.fournisseurs} provider${r.fournisseurs > 1 ? 's' : ''}${lieux}`],
   ] : [];
