@@ -24,3 +24,11 @@
 - check-test-naif ne vérifie pas la version sans git.
 - ~/Documents/GitHub/.playwright.lock est un FICHIER tenu par `lockf` par d'autres agents : le verrou par mkdir d'avec-verrou-playwright.sh attend sans fin (contourné avec `lockf -k -t 3600`).
 - check-saisie et check-layout ne choisissent pas de taille : un plantage du vérificateur dès qu'une taille est choisie (TDZ) est passé inaperçu.
+
+# Portage de la factory du 27/11 (2026-11-27)
+- `git init` (le site n'était suivi par aucun dépôt) : 15de8b1 = version validée au tour 11 ; 17ffea3 = portage.
+- Trame portée par fusion trois voies (base = `_trame` a2b5204 du 15/11, gabarit d'origine du site ; trame = d85355f puis D5 d176c91) : scripts, composants, lib, tests 25/26/26c/27/27b/27c/27d. Conflits résolus à la main : kit.tsx (garde `rappel` et la carte vide du site), BaseLayout (en-tête du site), PageLayout (hero de la trame, sources repliées sous `<section data-chrome>`), Toggle, NumberField (`placeholder`).
+- VetTool : verdict sur le devis = réponse en gros (`<Head reponse>`), fourchette en ligne secondaire ; une étape suivante par verdict (lien vers la liste de prix publiée d'un cabinet privé pour « high »), tirée des listes déjà lues ; `rows` = argent (totaux fin de vie, moins cher), le reste (à domicile, par type, plus bas–plus haut, « Based on », note) dans « Details » replié ; mention d'exemple de la trame ; bouton « Check my quote » plein.
+- Reproches du tour 11 traités : bas de fourchette par taille (prix de la taille), ligne « By kind of clinic » masquée avec une taille, sigles SPCA/PDSA/CIC dits en mots.
+- Pas de texte d'exemple chiffré dans les pages (rien à envelopper dans `<Exemple>`), pas de champ replié ni de date (pas de `decisif` ni `dateExemple`).
+- `check:statique` à 0 (5 chapeaux « terme : » récrits pour le nouveau check-motcle ; 1 phrase « Below: … » retirée pour garder le bloc citable dans les 30 premiers %).
