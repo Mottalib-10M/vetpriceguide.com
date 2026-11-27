@@ -1,0 +1,22 @@
+{
+ "_lisezmoi": "Readings left out of params, with the reason. Key = <country>-<index in prix-<country>.json>.",
+ "CA-77": "after-hours surcharge that excludes the exam fee: not an emergency exam price",
+ "CA-79": "add-on to an exam billed separately: not a vaccination price",
+ "CA-82": "price per 10 minutes of extraction work: not a price for an extraction",
+ "UK-94": "no figure",
+ "US-140": "provider not identified on the page (no name of city or state): not shown",
+ "US-141": "provider not identified on the page (no name of city or state): not shown",
+ "US-142": "provider not identified on the page (no name of city or state): not shown",
+ "US-143": "provider not identified on the page (no name of city or state): not shown",
+ "US-144": "provider not identified on the page (no name of city or state): not shown",
+ "US-145": "provider not identified on the page (no name of city or state): not shown",
+ "US-146": "provider not identified on the page (no name of city or state): not shown",
+ "US-147": "provider not identified on the page (no name of city or state): not shown",
+ "US-152": "listed under « additional surgeries », may be charged on top of the spay fee: not a full pyometra price",
+ "_reclasse": {
+  "US-157": [
+   "vaccine_booster_dog",
+   "one puppy vaccine visit is a single-visit price, not a full course"
+  ]
+ }
+}

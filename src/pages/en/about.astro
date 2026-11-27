@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+import { LIGNES } from '../../lib/engine/prix';
+const lang = 'en';
+---
+<PageLayout title="Vet Price Guide: who reads the price lists, and why" description="Who publishes Vet Price Guide, why a neutral page of published vet prices in six countries exists, where each price comes from, and how to report an error." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Vet Price Guide</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Vet Price Guide is published by Radif Partners. It answers the question an owner asks before booking a spay, after reading an estimate for a dental, or on the way to the emergency hospital: is this what vets charge, and what do others charge for the same thing?</p>
+    <h2>Why this site exists</h2>
+    <p>Search for a vet price and you find articles by pet insurers and lenders, and content sites whose ranges disagree with each other by a factor of three. Almost none names a clinic, a date, or says whether a figure is a charity price or a private one. Meanwhile practices, humane societies, city shelters, universities and crematoria do publish real prices. We collect them, keep each with its provider and date, and line them up treatment by treatment and country by country.</p>
+    <h2>Where the figures come from</h2>
+    <p>{LIGNES.length} price lines from {Object.keys(P.sources).length} published sources, read on {displayDate(P.retrieved_at, 'en-GB')}: price lists of vet practices, fee schedules of charities, shelters and city or county animal services, estimates of university and specialist hospitals, pet crematoria lists, and in the United Kingdom the documents of the Competition and Markets Authority. How a range is built is set out in the <a href={route('method', lang)}>method</a>.</p>
+    <h2>What we are not</h2>
+    <p>Radif Partners is not a veterinary practice, not a pet insurer, not a lender and not a charity. We give no veterinary advice, recommend no clinic, take no commission and pass on no contact details. A published price is not a quote: only the estimate your own vet gives you, for your pet, binds the practice.</p>
+    <h2>Funding and data</h2><p>The site is free and needs no sign-up. The checker runs in your browser: nothing you type is sent anywhere. Should advertising ever appear, it will never sit above the checker or be presented as a recommendation of a clinic or an insurer.</p>
+    <h2>Write to us</h2><p>A clinic has changed its price list, a line is wrong, a source no longer answers: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+    <p class="text-sm text-navy-700">Price lists read on <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'en-GB')}</time>.</p>
+  </div>
+</PageLayout>

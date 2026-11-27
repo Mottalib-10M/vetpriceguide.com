@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Vet Price Guide: report a vet price list that has changed, a line that is wrong, a question on the method, or embed the price checker on your site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not a vet: for a sick or injured animal, call your practice or the nearest emergency hospital.</p>
+    <h2>Reporting a price</h2>
+    <p>Send the link of the provider’s price list that has changed, or the checker link, which holds only your choices. Please do not send invoices with names or addresses: we do not need them. The procedure is in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>What we cannot do</h2>
+    <p>We recommend no practice, settle no dispute over a bill and give no veterinary advice. For a complaint about a vet, the regulator of the profession in your country or state is the place to go.</p>
+    <h2>Embedding the checker</h2>
+    <p>Rescues, breed clubs, local media: the checker can be embedded for free with an iframe. The code is on <a href={route('widget', lang)}>Embed the price checker</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of Vet Price Guide; full details are in the <a href={route('terms', lang)}>legal notice</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

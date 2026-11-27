@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the vet prices on Vet Price Guide come from, which sources we refuse, who answers for each line, how often price lists are reread and what we do when a price is wrong." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A range set too low sends an owner to a clinic expecting a price nobody offers; set too high, it makes an overcharge look normal. Here is how we keep each line honest.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every line and every range shown here. A price that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>What counts as a source</h2>
+    <ul>
+      <li>A price list, fee schedule or estimate that a named provider publishes on its own site or in its own document, opened and read by us.</li>
+      <li>A regulator’s published figure, labelled as an average from its own sample.</li>
+    </ul>
+    <p>We do not use insurers’ or lenders’ cost articles, content sites, forums, reviews or search-engine snippets. A provider we cannot identify (no name, no town) is left out, even when its prices look plausible.</p>
+    <h2>No recommended clinic</h2><p>Appearing here is not a recommendation, and no provider has paid to appear. A provider is cited for its published prices, nothing else.</p>
+    <h2>Checks before publication</h2><p>The medians, the weight and species filters and the verdict thresholds are tests; an update that breaks them is blocked.</p>
+    <h2>Update schedule</h2><p>Price lists are reread at least every six months, and sooner when a provider tells us its list has changed; the date each source shows and the date we read it are next to every price.</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check the line against the provider’s page.</li><li>Fix the reading in the data file, rebuild, add a test if the error could come back.</li><li>New read date on the pages concerned.</li></ol>
+    <h2>Independence</h2><p>No commercial link with any practice, charity, crematorium, insurer or lender. Any such link would be stated plainly on every page.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

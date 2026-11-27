@@ -1,0 +1,15 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+03 /en/cost-to-spay-a-dog/
+04 /en/cat-dental-cleaning-cost/
+05 /en/emergency-vet-cost/
+06 /en/dog-euthanasia-cost/
+07 /en/pet-cremation-cost/
+08 /en/vet-check-up-cost/
+
+Téléphone simulé 390 × 844, langue en-US (le site choisit donc United States par défaut ; en-GB → United Kingdom, en-AU → Australia…).
+20-spay-uk-large-650-1 / -suite1 / -suite2 / -suite3
+        Page « Cost to spay a dog ». Choisi « United Kingdom », poids « Large », tapé 650 dans « Got a quote? », puis Entrée.
+        Verdict vérifié par le script : « £650 is high · 11 of the 12 published prices are lower than your quote ». Puis la liste détaillée des prix a été ouverte (suite2, suite3).
+21-euthanasia-australia-1 / -suite1
+        Page « Dog euthanasia ». Choisi « Australia » dans Your country (-1), puis « Home-visit vet (comes to your home) » dans Type of clinic (-suite1).

@@ -1,0 +1,45 @@
+---
+/**
+ * Home (pillar page, RECETTE §5): the question "what does the vet charge for this?", so the checker first, then the
+ * act × country table, then the text. Text in src/content/accueil.ts; every price from lib/engine/prix.ts.
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import VetTool from './ps/VetTool';
+import Clamp from './Clamp.astro';
+import { HOME } from '../content/accueil';
+import { route, type Locale } from '../i18n/routes';
+import { navCategories } from '../i18n/nav';
+import { helpers } from '../lib/helpers';
+import { P } from '../lib/engine/params';
+import { AUTHOR_NAME } from '../data/site-config';
+import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const x = HOME;
+const H = helpers(lang);
+const path = route('home', lang);
+const resume = x.resume(H);
+const faqs = x.faqs(H);
+const S = P.sources as Record<string, { url: string; label: { en: string } }>;
+// Official and regulator sources first on the pillar (§8.3), then every other price list.
+const sources = Object.values(S).map((s) => ({ name: s.label.en, url: s.url }));
+const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources}>
+  <section slot="hero" class="hero bg-accent-500 text-white">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-4">
+      <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+      <p class="mt-2 text-base text-white max-sm:text-[0.95rem] sm:text-lg">{x.intro(H)}</p>
+      <p class="mt-2 text-sm text-white">Go straight to: {[['cost-to-spay-a-dog', 'spay or neuter'], ['dog-teeth-cleaning-cost', 'teeth'], ['emergency-vet-cost', 'emergency'], ['vet-check-up-cost', 'check-up'], ['dog-euthanasia-cost', 'euthanasia'], ['pet-cremation-cost', 'cremation']].map(([id, t], i) => <>{i > 0 && ' · '}<a href={route(id, lang)} class="font-semibold">{t}</a></>)}</p>
+      <div data-outil class="mt-4 rounded-xl border-t-[6px] border-[#B31942] bg-white text-navy-900"><VetTool client:load lang={lang} id="accueil" methodHref={route('method', lang)} /></div>
+    </div>
+  </section>
+  <p class="mt-6 text-base font-medium text-navy-900">Free and independent. We are not a vet or an insurer, recommend no clinic and ask for neither your name nor your email.</p>
+  <p class="mt-4 border-t border-navy-200 pt-4 text-base font-medium text-navy-900">Below: every treatment in every country, then how the prices are built.</p>
+  <Clamp text={resume} lang={lang} id="clamp-home" sentences={1} class="mt-3" />
+  <p class="mt-3 text-sm text-navy-800">Site published by <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a> (the company that runs this site), with no link to any clinic, charity or insurer.</p>
+  <nav class="mt-6 rounded-lg border border-navy-200 p-4" aria-label="Prices by treatment">
+    {navCategories(lang, false).map((c) => <p class="mt-1 text-sm text-navy-800"><span class="font-semibold text-navy-900">{c.label}:</span> {c.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href} class="text-accent-700 underline">{l.label}</a></>)}</p>)}
+  </nav>
+  <div class="prose prose-slate mt-6 max-w-none"><Fragment set:html={x.body(H)} /></div>
+</PageLayout>

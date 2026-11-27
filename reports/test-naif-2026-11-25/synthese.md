@@ -1,0 +1,11 @@
+# Synthèse, tour 1 (2026-11-25)
+- Prix différents entre intro, tableaux et outil (taille « Medium » par défaut) : **corrigé** (taille par défaut « Any size », intros sans filtre de poids).
+- Tableau par taille non monotone : **corrigé** (seulement les listes à tranches de poids ; titre « Does a bigger dog cost more? » ; aide « many charge one price for all sizes »).
+- £200 (moyenne d'enquête CMA) vs cheapest £235 : **corrigé** (les moyennes d'enquête sont exclues des fourchettes).
+- Pays par défaut : **corrigé** (US partout ; pays du navigateur ou dernier pays choisi, après le premier rendu).
+- Visite à domicile invisible : **corrigé** (type « Home-visit vet » ; tableau euthanasie + crémation additionnées).
+- Champ du devis trop bas, exemple fixe : **corrigé** (pays puis devis en tête, exemple adapté à l'acte, verdict « N of M prices start below your quote »).
+- Jargon (« acts », « Full spread », « Kind of provider », « lines », « second column », doubles parenthèses) : **corrigé**.
+- Accueil : mur de tableaux : **corrigé** (tableau replié, liens directs sous le titre). « About » ajouté au menu.
+- Low-cost plus cher que privé dans certains pays : **non retenu** (c'est la donnée publiée ; les prix low-cost américains de dentisterie incluent radios et examens).
+- Total « juste ou pas » en mots : **non retenu** tel quel ; le verdict donne la position et le nombre de prix plus bas.

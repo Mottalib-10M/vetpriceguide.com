@@ -1,0 +1,15 @@
+# Synthèse, tour 2 (2026-11-25)
+- Clinique et domicile mélangés dans un même « usual » (euthanasie $170 / A$360) : **corrigé** (les visites à domicile ne comptent que si on choisit « Home-visit vet » ; option par défaut « Any clinic (not home visits) » ; test ajouté).
+- Pas de total domicile + crémation : **corrigé** (colonne « At home + cremation, added up »).
+- Crémation UK différente entre pages : **corrigé** par l'étiquette (« Individual cremation of a dog/cat »).
+- Tableau par poids ≠ vérificateur, Medium < Small : **corrigé** (nombre de prix dans chaque cellule ; légende : seulement les listes par poids, le vérificateur compte aussi les prix uniques).
+- Accueil « all four operations together » ($592–622) : **corrigé** (exemple sur la seule stérilisation de chienne).
+- Verdict mou : **corrigé** (« £650 is high », « is normal », « is low », « is very high… » + nombre de prix plus bas).
+- « Usual » fourchette vs « middle » : **corrigé** (« Most of the N published prices… fall in this range »).
+- Filtre absent du titre du résultat : **corrigé** (« · home visit · »).
+- Case poids : **corrigé** (aide « Bigger dogs often cost more: pick the size for a closer price »).
+- « 1 prices, 1 providers », « act », « Vet survey » (ligne retirée des tableaux), « specialist hospital » → « specialist or university hospital », « Gingivostomatitis », « last column », lien vers la page crémation : **corrigé**.
+- Promesse « no sign-up, no email » sous chaque vérificateur : **corrigé**.
+- Pays non mémorisé : **non retenu** (mémorisé dans le navigateur ; les captures s'ouvrent en contexte neuf).
+- Intro euthanasie limitée à trois pays : **non retenu** (le pays du visiteur est pré-réglé dans le vérificateur juste dessous).
+- Grand bouton « At my home » / orthographe US selon le pays : **non retenu** (hors périmètre).

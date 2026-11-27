@@ -1,0 +1,55 @@
+---
+/** Method and sources (trust page, RECETTE §8.2): published lines, the two medians, the verdict, weight, limits. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const d = (iso: string) => displayDate(iso, 'en-GB');
+const title = 'Vet Price Guide method: how published vet prices are read';
+const description = 'How we read vet price lists in six countries: one line per published price, the two medians behind each range, the verdict on a quote, weight bands and limits.';
+const h1 = 'Method and sources';
+const path = route('method', lang);
+const S = P.sources as Record<string, { url: string; label: { en: string }; published: string | null; retrieved: string; pays: string }>;
+const T = P.types as Record<string, { label: string }>;
+const ex = M.resume(['spay_cat'], 'UK')!;
+const parPays = M.PAYS.map((p) => ({ p, n: M.LIGNES.filter((l) => l.pays === p).length, s: Object.values(S).filter((s) => s.pays === p).length }));
+const sansDate = Object.values(S).filter((s) => !s.published).length;
+const parType = M.TYPES.map((t) => ({ t, n: M.LIGNES.filter((l) => l.type === t).length }));
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <p>None of the six countries has an official fee scale for vets. A practice, a charity or a crematorium sets its own price, and it is free to change it tomorrow. So this site does not give “the” price of a spay or a cremation: it shows what providers publish, and where your quote sits among those prices. Every value lives in one file, <code>src/data/params-2026.json</code>, rebuilt from our readings of {d(P.retrieved_at)}; no page types a price by hand.</p>
+    <h2>1. One line per published price</h2>
+    <p>We read price lists that providers put on their own sites: practice price lists, charity and humane society clinic fees, city and county animal services fee schedules, university hospital estimates, pet crematoria lists and the documents of the UK Competition and Markets Authority. Each price becomes one line with the provider, the place, what the price covers in the provider’s words, the weight band when there is one, the date the page shows and the date we read it. A search-engine snippet is never a source: if we could not open and read the page, the price is not here. In total: {M.LIGNES.length} lines from {Object.keys(S).length} sources.</p>
+    <ul>{parPays.map((x) => <li>{P.pays[x.p].nom}: {x.n} lines from {x.s} sources</li>)}</ul>
+    <p>By kind of provider: {parType.filter((x) => x.n).map((x, i) => <>{i > 0 && '; '}{T[x.t].label.toLowerCase()}: {x.n}</>)}.</p>
+    <h2>2. What we leave out</h2>
+    <p>Pet insurers’ and lenders’ articles, content farms and forums, because they rarely say where a figure comes from. A price we cannot tie to a named provider. A surcharge or add-on that is not the price of the act itself (an after-hours surcharge without the exam, a price per ten minutes of work, a pyometra fee listed as an extra on top of a spay). Each exclusion is written with its reason in <code>data/releves/exclus.json</code>.</p>
+    <h2>3. The usual range: two medians</h2>
+    <p>For an act in a country, the low end of the usual range is the median of the published low ends, and the high end the median of the published high ends. The full spread runs from the lowest low end to the highest high end. With fewer than three prices there is no meaningful middle, so the usual range is then the whole spread, and the count next to it says so. Example: cat spay in the United Kingdom, {M.ensemble(ex)}: usual {M.fourchette(ex.typBas, ex.typHaut, 'UK')}, full spread {M.fourchette(ex.bas, ex.haut, 'UK')}. Every range on the site comes from this one calculation and says, next to it, how many prices and providers it rests on.</p>
+    <h2>4. The verdict on a quote</h2>
+    <p>Type the price you were quoted and the checker places it: below the usual range, within it, in the upper part of what is published (above the usual range but not above every published price), or above every published price we found. A price above everything published is not necessarily wrong (a complication or a referral hospital can justify it), but it deserves an itemised estimate.</p>
+    <h2>5. Weight, species and kind of provider</h2>
+    <p>When a price list is set by weight, we keep the weight band (converted from pounds to kilograms where needed) and the checker keeps only the lines whose band contains your dog’s size. A line that spans several bands, or has no band, counts for every size. Cremation and euthanasia lines say whether they are for a dog or a cat when the provider does. The kind of provider is one of: {M.TYPES.map((t) => T[t].label.toLowerCase()).join('; ')}. University teaching hospitals are counted with specialist hospitals, including for the routine fees of their first-opinion practices.</p>
+    <h2>6. Currencies, tax and dates</h2>
+    <p>Prices are shown in the currency of the country, exactly as published, never converted. Many UK, Irish, Australian and New Zealand lists include VAT or GST; many US and Canadian lists do not include sales tax; when the page does not say, neither do we. {sansDate} of the {Object.keys(S).length} sources show no publication date; they say “no date shown” next to their prices instead of hiding it.</p>
+    <h2>7. Tests</h2>
+    <p>The medians, the filters by weight, species and provider, the verdict at each boundary, and the rule that every range on a page equals the range of the checker for the same set are tests in <code>src/lib/engine/prix.test.ts</code>; a failing test blocks publication.</p>
+    <h2>What the site does not do</h2>
+    <ul>
+      <li>It gives no veterinary advice and does not know your pet: only your vet can say what is needed.</li>
+      <li>It is not a national average: a few price lists cannot represent every practice in a country.</li>
+      <li>It recommends no clinic, takes no commission and passes on no contact details.</li>
+    </ul>
+    <h2>Updates</h2>
+    <p>Price lists are reread at least every six months. An error reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> is checked against the source, fixed and turned into a test. See the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>All sources</h2>
+    <ul>{Object.values(S).map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.en}</a> ({s.published ? `published ${M.datePublication(s.published)}` : 'no date shown'}, read on {d(s.retrieved)})</li>)}</ul>
+  </div>
+</PageLayout>

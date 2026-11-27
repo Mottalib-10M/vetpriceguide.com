@@ -1,0 +1,17 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+03 /en/cost-to-spay-a-dog/
+04 /en/cat-dental-cleaning-cost/
+05 /en/emergency-vet-cost/
+06 /en/dog-euthanasia-cost/
+07 /en/pet-cremation-cost/
+08 /en/vet-check-up-cost/
+
+Téléphone simulé 390 × 844, langue en-US (le site choisit donc United States par défaut).
+20-spay-uk-large-650-1 / -suite1 / -suite2 / -suite3
+        Page « Cost to spay a dog » (téléphone réglé en anglais britannique). Choisi « United Kingdom », poids « Large », tapé 650 dans « Got a quote? », puis appuyé sur « Check my quote ».
+        Verdict vérifié par le script : « High for a large dog: £650 is more than 12 of the 13 clinics we found charge · Compared with 13 clinics: 3 with a price for a large dog, and 10 that price by weight, taken at their price for the largest dogs (up to £702)… ». Puis la liste détaillée ouverte d'un appui (suite2, suite3).
+21-euthanasia-australia-1 / -suite1 / -suite2
+        Page « Dog euthanasia » sur un téléphone en anglais australien : le site part sur « Australia » (-1), puis « The vet comes to your home » dans « At the clinic or at home? » (-suite1), défilé jusqu’au résultat (-suite2).
+22-spay-us-large-560-1 / -suite1
+        Téléphone en anglais américain, page « Cost to spay a dog » : poids « Large », tapé 560, appuyé sur « Check my quote ». Verdict vérifié : « For a private vet, $560 is low (they usually charge $611 to $700). Charity and low-cost clinics charge less. ».

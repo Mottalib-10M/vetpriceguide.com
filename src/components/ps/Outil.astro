@@ -1,0 +1,8 @@
+---
+/** The page's calculator (src/content: `outil`). */
+import VetTool from './VetTool';
+import type { Outil } from '../../lib/guide-types';
+interface Props { lang: 'en'; id: string; opts: Outil; methodHref?: string }
+const { lang, id, opts, methodHref } = Astro.props;
+---
+<VetTool client:load lang={lang} id={id} actes={opts.actes} pays={opts.pays} types={opts.types} espece={opts.espece} taille={opts.taille} methodHref={methodHref} />

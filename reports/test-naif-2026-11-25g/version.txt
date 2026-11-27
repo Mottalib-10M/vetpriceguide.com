@@ -1,0 +1,2 @@
+src-sha256:8ac3c0abc4a7874d dist-html-sha256:fd34e2fbf798a718
+Build local du 25/11/2026 servi par astro preview (http://127.0.0.1:6143), tour 7. Projet non suivi par git : empreinte = SHA-256 de la liste des SHA-256 des fichiers de src/ (puis des pages HTML de dist/), tronqué à 16 caractères.

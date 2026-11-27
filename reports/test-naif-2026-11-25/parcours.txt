@@ -1,0 +1,12 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+03 /en/cost-to-spay-a-dog/
+04 /en/dog-teeth-cleaning-cost/
+05 /en/emergency-vet-cost/
+06 /en/dog-euthanasia-cost/
+07 /en/pet-cremation-cost/
+08 /en/vet-check-up-cost/
+
+20-spay-uk-large-650-1 / -suite1 / -suite2 / -suite3
+        Page « Cost to spay a dog ». Choisi « United Kingdom » dans Country, « Large » dans Your dog's weight, tapé 650 dans le prix devisé, puis Entrée.
+        Verdict vérifié par le script : « £650: Upper part of what is published ». La liste « See the … published prices behind this range » est restée fermée sur ces captures.

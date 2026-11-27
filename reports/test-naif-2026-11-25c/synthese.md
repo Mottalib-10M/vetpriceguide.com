@@ -1,0 +1,11 @@
+# Synthèse, tour 3 (2026-11-25)
+- « Cheapest » / « Lowest » ignorent le poids : **corrigé** (une fourchette « par poids » dont les tranches n'ont pas été lues sort du calcul dès qu'une taille est choisie ; test ajouté). Fournisseur le moins cher marqué « from » si son prix est une fourchette.
+- « Normal » contradictoire (tous types vs cabinet privé) : **corrigé** (sous le verdict : « Private vet practice: usually … Charity…: usually … »).
+- Tableau par poids : **corrigé** (tranches identiques fusionnées, « (N price lists) »).
+- Prix d'association sans conditions : **corrigé** (« conditions often apply: income, area »).
+- Quel type est mon vétérinaire : **corrigé** (aide sous « Type of clinic »).
+- Total domicile + crémation loin : **corrigé** (ligne « With an individual cremation, ashes back (added up, not a package) » dans le vérificateur).
+- « Type of clinic » cache la visite à domicile : **corrigé** (« At the clinic or at home? », option « The vet comes to your home »).
+- Intro euthanasie sans l'Australie : **corrigé** (les six pays).
+- « Usual published price » : **corrigé** (« Typical price » dans le vérificateur). « charity clinic » → « charity or shelter ». Titre « Four kinds » → « Kinds of provider and their price levels ».
+- Bouton « Check my quote », verdict sous le champ, cartes par clinique, tri par région, orthographe US, intros selon le pays : **non retenu** (hors périmètre de ce tour).
