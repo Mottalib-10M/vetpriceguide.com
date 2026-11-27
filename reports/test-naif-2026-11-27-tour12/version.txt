@@ -1,0 +1,2 @@
+145c4cc
+Code testé = 0be5c95 (145c4cc ajoute seulement les captures dans reports/). Build local servi par astro preview sous le verrou (check-puis-captures.sh, sortie 0).
