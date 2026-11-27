@@ -152,7 +152,7 @@ export default function VetTool({ id, actes: actesPage, pays: paysPage = 'US', t
   const prives = ls.filter((l) => l.type === 'private');
   // A « from » price is not a list to compare with (tour 12, York £296): a real price first, then a by-weight list.
   const autre = prives.find((l) => !aPartirDe(l)) ?? hp.find((l) => l.type === 'private' && !aPartirDe(l)) ?? prives[0] ?? r?.moinsCher;
-  const lienAutre = autre ? [`${nom(autre.fournisseur)} (${aPartirDe(autre) ? 'from ' : ''}${fourchette(autre.min, autre.max, pays)}${hp.includes(autre) ? ', by weight' : ''})`, S[autre.src].url] as [string, string] : undefined;
+  const lienAutre = autre ? [`${nom(autre.fournisseur)} (${hp.includes(autre) ? `${prix(autre.max, pays)} for its largest dogs` : `${aPartirDe(autre) ? 'from ' : ''}${fourchette(autre.min, autre.max, pays)}`})`, S[autre.src].url] as [string, string] : undefined;
   const reponse = !v ? undefined : parPoidsHaut ? `${dessous / (ls.length + hp.length) >= 0.75 ? 'High' : 'On the high side'} for a ${tailleMot} dog` : vPrive ? `${prix(devis, pays)} is ${MOT[vPrive]} for a private vet` : `${prix(devis, pays)} ${VERDICT[v].t}`;
   // Tone only on the verdict (a judgement): normal = fine; low or high = check; above everything published = no.
   const ton: Ton | undefined = !v ? undefined : parPoidsHaut ? 'attention' : ({ typique: 'favorable', bas: 'attention', haut: 'attention', audela: 'defavorable' } as const)[vu!];
