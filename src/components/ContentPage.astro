@@ -43,7 +43,6 @@ const methodHref = route('method', lang);
     </div>
   </section>
   <article>
-    <p class="mb-2 mt-2 text-base font-medium text-navy-900">Below: the prices in every country, and what can change your bill.</p>
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3" />
     <p class="mb-10 text-sm text-navy-700">Site published by <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> (the company that runs this site), with no link to any clinic, charity or insurer. · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
     <div class="prose prose-slate max-w-none">

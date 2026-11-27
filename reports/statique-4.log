@@ -1,0 +1,144 @@
+
+> vetpriceguide.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> vetpriceguide.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+16:21:32 [types] Generated 106ms
+16:21:32 [build] output: "static"
+16:21:32 [build] mode: "static"
+16:21:32 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/vetpriceguide.com/dist/
+16:21:32 [build] Collecting build info...
+16:21:32 [build] ✓ Completed in 129ms.
+16:21:32 [build] Building static entrypoints...
+16:21:35 [vite] ✓ built in 2.69s
+16:21:36 [vite] ✓ built in 1.05s
+16:21:36 [build] Rearranging server assets...
+
+ generating static routes 
+16:21:36   ├─ /404.html (+22ms) 
+16:21:36   ├─ /embed/vet-price-checker/index.html (+33ms) 
+16:21:36   ├─ /en/about/index.html (+11ms) 
+16:21:36   ├─ /en/contact/index.html (+10ms) 
+16:21:36   ├─ /en/cookies/index.html (+5ms) 
+16:21:36   ├─ /en/editorial-policy/index.html (+7ms) 
+16:21:36   ├─ /en/legal-notice/index.html (+5ms) 
+16:21:36   ├─ /en/method/index.html (+18ms) 
+16:21:36   ├─ /en/privacy/index.html (+7ms) 
+16:21:36   ├─ /en/widget/index.html (+5ms) 
+16:21:36   ├─ /en/cost-to-spay-a-dog/index.html (+22ms) 
+16:21:36   ├─ /en/dog-acl-surgery-cost/index.html (+11ms) 
+16:21:36   ├─ /en/dog-euthanasia-cost/index.html (+11ms) 
+16:21:36   ├─ /en/dog-mri-cost/index.html (+9ms) 
+16:21:36   ├─ /en/dog-teeth-cleaning-cost/index.html (+8ms) 
+16:21:36   ├─ /en/puppy-vaccinations-cost/index.html (+9ms) 
+16:21:36   ├─ /en/cat-dental-cleaning-cost/index.html (+9ms) 
+16:21:36   ├─ /en/cat-euthanasia-cost/index.html (+11ms) 
+16:21:36   ├─ /en/cherry-eye-surgery-cost/index.html (+9ms) 
+16:21:36   ├─ /en/dog-neutering-cost/index.html (+8ms) 
+16:21:36   ├─ /en/dog-ultrasound-cost/index.html (+7ms) 
+16:21:36   ├─ /en/low-cost-puppy-shots/index.html (+7ms) 
+16:21:36   ├─ /en/cost-to-spay-a-cat/index.html (+8ms) 
+16:21:36   ├─ /en/dog-bloodwork-cost/index.html (+4ms) 
+16:21:36   ├─ /en/dog-tooth-extraction-cost/index.html (+11ms) 
+16:21:36   ├─ /en/pet-cremation-cost/index.html (+5ms) 
+16:21:36   ├─ /en/pyometra-surgery-cost/index.html (+7ms) 
+16:21:36   ├─ /en/vet-check-up-cost/index.html (+11ms) 
+16:21:36   ├─ /en/cat-blood-test-cost/index.html (+9ms) 
+16:21:36   ├─ /en/dog-cremation-cost/index.html (+15ms) 
+16:21:36   ├─ /en/emergency-vet-cost/index.html (+7ms) 
+16:21:36   ├─ /en/male-cat-neuter-cost/index.html (+6ms) 
+16:21:36   ├─ /en/cat-cremation-cost/index.html (+5ms) 
+16:21:36   ├─ /en/low-cost-spay-neuter/index.html (+6ms) 
+16:21:36   ├─ /en/index.html (+12ms) 
+16:21:36   ├─ /index.html (+6ms) 
+16:21:36 ✓ Completed in 413ms.
+
+16:21:36 [build] ✓ Completed in 4.25s.
+16:21:36 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+16:21:36 [build] 36 page(s) built in 4.41s
+16:21:36 [build] Complete!
+typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 0 page(s)
+check-snippets : 27 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/vetpriceguide.com
+
+
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  16:21:46
+   Duration  2.31s (transform 4.62s, setup 0ms, import 6.79s, tests 2.85s, environment 3ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 27 pages indexables, 0 à corriger
+
+. : 27 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 35 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 39 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 161 source(s) (146 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 6 bloquée(s) aux robots
+  ? 403 https://ndn.org.au/desexing-directory/listing/awlq-brisbane-community-vet-clinic  (à vérifier à la main)
+  ? 403 https://ndn.org.au/desexing-directory/listing/midcoast-animal-hospital  (à vérifier à la main)
+  ? 403 https://ndn.org.au/desexing-directory/listing/willagee-veterinary-hospital  (à vérifier à la main)
+  ? 403 https://ndn.org.au/desexing-directory/listing/shepparton-vet-clinic  (à vérifier à la main)
+  ? 403 https://ndn.org.au/city-of-greater-bendigo-subsidised-cat-desexing-vic/  (à vérifier à la main)
+  ? 403 https://www.rvc.ac.uk/small-animal-vet/general-practice/price-list  (à vérifier à la main)
+   (avertissement) /en/ : liste courte réglée d'avance (accueil-type) dans « accueil » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/cat-blood-test-cost/ : liste courte réglée d'avance (outil-cat-blood-test-cost-type) dans « outil-cat-blood-test-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/cat-cremation-cost/ : liste courte réglée d'avance (outil-cat-cremation-cost-acte) dans « outil-cat-cremation-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/cat-cremation-cost/ : liste courte réglée d'avance (outil-cat-cremation-cost-type) dans « outil-cat-cremation-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/cat-dental-cleaning-cost/ : liste courte réglée d'avance (outil-cat-dental-cleaning-cost-type) dans « outil-cat-dental-cleaning-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/cat-euthanasia-cost/ : liste courte réglée d'avance (outil-cat-euthanasia-cost-type) dans « outil-cat-euthanasia-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/cherry-eye-surgery-cost/ : liste courte réglée d'avance (outil-cherry-eye-surgery-cost-type) dans « outil-cherry-eye-surgery-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/cost-to-spay-a-cat/ : liste courte réglée d'avance (outil-cost-to-spay-a-cat-type) dans « outil-cost-to-spay-a-cat » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/cost-to-spay-a-dog/ : liste courte réglée d'avance (outil-cost-to-spay-a-dog-type) dans « outil-cost-to-spay-a-dog » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/dog-acl-surgery-cost/ : liste courte réglée d'avance (outil-dog-acl-surgery-cost-type) dans « outil-dog-acl-surgery-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/dog-bloodwork-cost/ : liste courte réglée d'avance (outil-dog-bloodwork-cost-type) dans « outil-dog-bloodwork-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/dog-cremation-cost/ : liste courte réglée d'avance (outil-dog-cremation-cost-acte) dans « outil-dog-cremation-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/dog-cremation-cost/ : liste courte réglée d'avance (outil-dog-cremation-cost-type) dans « outil-dog-cremation-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/dog-euthanasia-cost/ : liste courte réglée d'avance (outil-dog-euthanasia-cost-type) dans « outil-dog-euthanasia-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/dog-mri-cost/ : liste courte réglée d'avance (outil-dog-mri-cost-type) dans « outil-dog-mri-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/dog-neutering-cost/ : liste courte réglée d'avance (outil-dog-neutering-cost-type) dans « outil-dog-neutering-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/dog-teeth-cleaning-cost/ : liste courte réglée d'avance (outil-dog-teeth-cleaning-cost-type) dans « outil-dog-teeth-cleaning-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/dog-tooth-extraction-cost/ : liste courte réglée d'avance (outil-dog-tooth-extraction-cost-type) dans « outil-dog-tooth-extraction-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/dog-ultrasound-cost/ : liste courte réglée d'avance (outil-dog-ultrasound-cost-type) dans « outil-dog-ultrasound-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/emergency-vet-cost/ : liste courte réglée d'avance (outil-emergency-vet-cost-type) dans « outil-emergency-vet-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/low-cost-puppy-shots/ : liste courte réglée d'avance (outil-low-cost-puppy-shots-acte) dans « outil-low-cost-puppy-shots » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/low-cost-spay-neuter/ : liste courte réglée d'avance (outil-low-cost-spay-neuter-acte) dans « outil-low-cost-spay-neuter » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/male-cat-neuter-cost/ : liste courte réglée d'avance (outil-male-cat-neuter-cost-type) dans « outil-male-cat-neuter-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/pet-cremation-cost/ : liste courte réglée d'avance (outil-pet-cremation-cost-acte) dans « outil-pet-cremation-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/pet-cremation-cost/ : liste courte réglée d'avance (outil-pet-cremation-cost-type) dans « outil-pet-cremation-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/puppy-vaccinations-cost/ : liste courte réglée d'avance (outil-puppy-vaccinations-cost-acte) dans « outil-puppy-vaccinations-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/puppy-vaccinations-cost/ : liste courte réglée d'avance (outil-puppy-vaccinations-cost-type) dans « outil-puppy-vaccinations-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/pyometra-surgery-cost/ : liste courte réglée d'avance (outil-pyometra-surgery-cost-type) dans « outil-pyometra-surgery-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/vet-check-up-cost/ : liste courte réglée d'avance (outil-vet-check-up-cost-type) dans « outil-vet-check-up-cost » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 25 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 27 pages, 0 avec hreflang, 0 à corriger
+. : site anglophone, contrôle sans objet.
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (37 pages, Clarity sur 0, GA4 sur 0, langues en)
+check-droits : 35 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : huntseasonmap.com (27 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 10 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 319 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/25 page(s) où le terme-clé du titre manque {}
+check-charte : 39 fichier(s), 24 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 9 page(s) de service et légales, 0 reste(s) d’un autre site
+relever-statique : check:statique vert relevé pour 15de8b1 (reports/logs/.statique-ok)

@@ -112,6 +112,8 @@ def main():
      'year': 2026, 'retrieved_at': '2026-11-25', 'valid_from': '2026-11-25', 'valid_to': '2027-05-31',
      'pays': PAYS, 'types': TYPES, 'actes': ACTES, 'tailles': TAILLES, 'sources': sources, 'prix': lignes,
     }
+    # The checker's example (factory 2026-11-26): kept across rebuilds, it is not a price.
+    P['exemple'] = {'description': {'en': 'Example: the United States, any type of clinic, any size, no quote typed'}, 'valeurs': {'pays': 'US', 'type': 'all', 'taille': 'all', 'devis': 0}}
     if '--check' not in sys.argv: json.dump(P, open(OUT, 'w'), ensure_ascii=False, indent=1)
     print(f'{len(lignes)} lines, {len(sources)} sources')
     for p in pb: print('  !', p)

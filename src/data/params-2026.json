@@ -13353,5 +13353,16 @@
    "min": 3500,
    "max": 3500
   }
- ]
+ ],
+ "exemple": {
+  "description": {
+   "en": "Example: the United States, any type of clinic, any size, no quote typed"
+  },
+  "valeurs": {
+   "pays": "US",
+   "type": "all",
+   "taille": "all",
+   "devis": 0
+  }
+ }
 }
