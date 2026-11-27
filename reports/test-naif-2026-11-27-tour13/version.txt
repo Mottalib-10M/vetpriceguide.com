@@ -1,0 +1,2 @@
+ac19759
+Code testé = e9b1538 (ac19759 ajoute seulement les captures dans reports/). Build local servi par astro preview sous le verrou (check-puis-captures.sh, sortie 0).
