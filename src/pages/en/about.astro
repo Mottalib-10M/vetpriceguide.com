@@ -9,7 +9,11 @@ import { LIGNES } from '../../lib/engine/prix';
 const lang = 'en';
 ---
 <PageLayout title="Vet Price Guide: who reads the price lists, and why" description="Who publishes Vet Price Guide, why a neutral page of published vet prices in six countries exists, where each price comes from, and how to report an error." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Vet Price Guide</h1></header>
+  <section slot="hero" class="hero bg-accent-500 text-white">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-4">
+      <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">About Vet Price Guide</h1>
+    </div>
+  </section>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>Vet Price Guide is published by Radif Partners. It answers the question an owner asks before booking a spay, after reading an estimate for a dental, or on the way to the emergency hospital: is this what vets charge, and what do others charge for the same thing?</p>

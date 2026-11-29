@@ -6,8 +6,12 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Vet Price Guide: report a vet price list that has changed, a line that is wrong, a question on the method, or embed the price checker on your site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <section slot="hero" class="hero bg-accent-500 text-white">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-4">
+      <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">Contact</h1>
+    </div>
+  </section>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not a vet: for a sick or injured animal, call your practice or the nearest emergency hospital.</p>
     <h2>Reporting a price</h2>
     <p>Send the link of the provider’s price list that has changed, or the checker link, which holds only your choices. Please do not send invoices with names or addresses: we do not need them. The procedure is in the <a href={route('editorial', lang)}>editorial policy</a>.</p>

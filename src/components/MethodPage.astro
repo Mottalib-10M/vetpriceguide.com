@@ -22,7 +22,11 @@ const sansDate = Object.values(S).filter((s) => !s.published).length;
 const parType = M.TYPES.map((t) => ({ t, n: M.LIGNES.filter((l) => l.type === t).length }));
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <section slot="hero" class="hero bg-accent-500 text-white">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-4">
+      <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{h1}</h1>
+    </div>
+  </section>
   <div class="prose prose-slate max-w-none">
     <p>None of the six countries has an official fee scale for vets. A practice, a charity or a crematorium sets its own price, and it is free to change it tomorrow. So this site does not give “the” price of a spay or a cremation: it shows what providers publish, and where your quote sits among those prices. Every value lives in one file, <code>src/data/params-2026.json</code>, rebuilt from our readings of {d(P.retrieved_at)}; no page types a price by hand.</p>
     <h2>1. One line per published price</h2>
