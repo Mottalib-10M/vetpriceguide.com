@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev --port 6143",
     "build": "astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist",
+    "prebuild": "node scripts/date-maj.mjs",
     "preview": "astro preview --host 127.0.0.1 --port 6143",
     "astro": "astro",
     "test": "vitest run",

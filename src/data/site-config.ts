@@ -10,7 +10,8 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026-11-25';
-export const LAST_UPDATED = '2026-11-25';
+/** Date du dernier changement de contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of dated vet price lists for the US, UK, Ireland, Canada, Australia and New Zealand, treatment by treatment"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads the fee schedules that vets, animal charities, city animal services, university teaching hospitals and the UK competition regulator publish, records each price with its provider, place, what it includes and the date we read it, and shows the spread treatment by treatment and country by country. We are not a veterinary practice or an insurer, refer no clinic and ask for no contact details."};
